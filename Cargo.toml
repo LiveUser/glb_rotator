@@ -1,0 +1,19 @@
+[package]
+name = "glb_rotator"
+version = "0.1.0"
+edition = "2024"
+
+build = "build.rs"
+
+[dependencies]
+dart_io = "0.1.1"
+gltf = "1.4.1"
+gltf-json = "1.4.1"
+morph3d = "0.1.1"
+nalgebra = "0.34.2"
+rfd = "0.17.2"
+serde_json = "1.0.149"
+slint = "1.15.1"
+
+[build-dependencies]
+slint-build = "1.15.1"

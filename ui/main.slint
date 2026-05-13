@@ -1,0 +1,96 @@
+import { Button, ScrollView, ComboBox} from "std-widgets.slint";
+
+struct File {
+    path: string,
+}
+
+export component DesktopWindow inherits Window {
+    in-out property <[File]> selectedFiles;
+    callback selectFiles();
+    callback selectOutput(string, string, string, string);
+    in-out property <bool> processing;
+    
+    // Using two-way bindings for rotation inputs
+    property <string> xRotation: "0";
+    property <string> yRotation: "0";
+    property <string> zRotation: "0";
+    in-out property <string> compressionLevel;
+
+    width: 500px;
+    height: 600px;
+    title: "Heritage 3D Optimizer";
+
+    ScrollView {
+        VerticalLayout {
+            padding: 20px;
+            spacing: 15px;
+            
+            Button {
+                height: 40px;
+                text: "Step 1: Select GLB Files";
+                clicked => { selectFiles(); }
+            }
+
+            for file in selectedFiles: Rectangle {
+                height: 30px;
+                background: #f0f0f0;
+                Text { text: file.path; color: black; vertical-alignment: center; }
+            }
+
+            VerticalLayout {
+                alignment: end;
+                spacing: 5px;
+                Text { text: "Rotation (Degrees)"; font-weight: 700; }
+                GridLayout {
+                    spacing: 10px;
+                    height: 10px;
+                    Row {
+                        Text { text: "X:"; vertical-alignment: center; }
+                        TextInput { text <=> xRotation; vertical-alignment: center;}
+                        Text { text: "Y:"; vertical-alignment: center; }
+                        TextInput { text <=> yRotation; vertical-alignment: center;}
+                        Text { text: "Z:"; vertical-alignment: center; }
+                        TextInput { text <=> zRotation; vertical-alignment: center;}
+                    }
+                }
+            }
+            /*Text { text: "Draco Compression"; font-weight: 700; height: 15px;}
+            ComboBox {
+                current-value <=> compressionLevel;
+                height: 30px;
+                model: [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10",
+                ];
+            }*/
+
+            Button {
+                height: 45px;
+                text: "Step 2: Rotate all";
+                enabled: !processing;
+                clicked => {
+                    processing = true; // Signal start[cite: 4]
+                    selectOutput(xRotation, yRotation, zRotation, compressionLevel);
+                }
+            }
+
+            Rectangle {
+                height: 40px;
+                background: processing ? #fff3cd : #d1e7dd;
+                Text {
+                    text: processing ? "Processing 3D Geometry..." : "Idle / Ready";
+                    color: black;
+                }
+            }
+        }
+    }
+}
